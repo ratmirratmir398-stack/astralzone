@@ -306,7 +306,6 @@ function buildModal() {
 
             <form class="form" id="login-form" novalidate>
                 <h3>Вход</h3>
-                <!-- Когда починим login-by-nick, поменяй подпись на «Почта или ник» и placeholder на «you@example.com или Steve_2026» -->
                 <label>Почта или ник
                     <input name="login" autocomplete="username" placeholder="you@example.com или Steve_2026.">
                 </label>
