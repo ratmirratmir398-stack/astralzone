@@ -589,11 +589,20 @@ function markCurrentPage() {
     });
 }
 
+const DOWNLOAD_URL = "https://github.com/ratmirratmir398-stack/astralzone-modpack/releases/latest/download/AstralZoneSetup.exe";
+
 function initDownload() {
     const btn = document.getElementById("download-btn");
     if (!btn) return;
-    btn.addEventListener("click", () =>
-        toast("Лаунчер ещё в разработке. Скоро он будет доступен для скачивания."));
+    btn.addEventListener("click", () => {
+        const a = document.createElement("a");
+        a.href = DOWNLOAD_URL;
+        a.download = "AstralZoneSetup.exe";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        toast("Загрузка лаунчера началась!");
+    });
 }
 
 function initSupportForm() {
