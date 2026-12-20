@@ -39,8 +39,31 @@
 
         </div>
     </main>
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+    
+    <div id="downloadWarningModal" class="az-modal" hidden>
+  <div class="az-modal__backdrop" data-close-modal></div>
+  <div class="az-modal__box" role="dialog" aria-modal="true" aria-labelledby="azModalTitle">
+    <h3 id="azModalTitle">Внимание перед скачиванием</h3>
+    <p>
+      Если вы находитесь в <strong>Казахстане</strong> или <strong>России</strong>,
+      загрузка лаунчера может идти медленно.
+    </p>
+    <p>
+      Перед скачиванием рекомендуется открыть сайт в <strong>режиме инкогнито</strong>
+      или включить <strong>VPN</strong>.
+    </p>
+    <div class="az-modal__actions">
+      <button type="button" id="confirmDownloadBtn" class="az-btn az-btn--primary">
+        Всё равно скачать
+      </button>
+      <button type="button" class="az-btn az-btn--secondary" data-close-modal>
+        Отмена
+      </button>
+    </div>
+  </div>
+</div>
+    
+     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
