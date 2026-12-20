@@ -591,17 +591,45 @@ function markCurrentPage() {
 
 const DOWNLOAD_URL = "https://github.com/ratmirratmir398-stack/astralzone-modpack/releases/latest/download/AstralZoneSetup.exe";
 
+function startLauncherDownload() {
+    const a = document.createElement("a");
+    a.href = DOWNLOAD_URL;
+    a.download = "AstralZoneSetup.exe";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast("Загрузка лаунчера началась!");
+}
+
 function initDownload() {
     const btn = document.getElementById("download-btn");
+    const modal = document.getElementById("downloadWarningModal");
+    const confirmBtn = document.getElementById("confirmDownloadBtn");
     if (!btn) return;
+
+    // Если на странице нет модального окна — качаем сразу
+    if (!modal || !confirmBtn) {
+        btn.addEventListener("click", startLauncherDownload);
+        return;
+    }
+
+    const close = () => { modal.hidden = true; };
+
     btn.addEventListener("click", () => {
-        const a = document.createElement("a");
-        a.href = DOWNLOAD_URL;
-        a.download = "AstralZoneSetup.exe";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        toast("Загрузка лаунчера началась!");
+        modal.hidden = false;
+    });
+
+    confirmBtn.addEventListener("click", () => {
+        close();
+        startLauncherDownload();
+    });
+
+    modal.querySelectorAll("[data-close-modal]").forEach(el => {
+        el.addEventListener("click", close);
+    });
+
+    document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && !modal.hidden) close();
     });
 }
 
