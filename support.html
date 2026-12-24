@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Поддержка — AstralZone</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+<a class="logo" href="index.html"><i>A</i>Astral<b>Zone</b></a>
+<nav><a href="index.html">Главная</a><a href="news.html">Новости</a><a href="support.html">Поддержка</a></nav>
+<div class="account" id="account"></div>
+</header>
+<main>
+<section class="wrap">
+<p class="eyebrow">ЦЕНТР СВЯЗИ / AZ-01</p><h1>Поддержка</h1>
+<p class="lead">Проверь частые вопросы или напиши команде, если нужна помощь с игрой или лаунчером.</p>
+<div class="support"><div class="faq"><h3>Частые вопросы</h3><details open>
+                    <summary>Как начать играть?</summary>
+                    <p>Создай аккаунт, скачай лаунчер для Windows и войди в него, чтобы запустить сборку 1.20.1.</p>
+                </details><details>
+                    <summary>Где скачать лаунчер?</summary>
+                    <p>Кнопка скачивания находится на главной странице. Лаунчер пока в разработке, поэтому она станет активной позже.</p>
+                </details><details>
+                    <summary>Забыл пароль. Что делать?</summary>
+                    <p>Напиши нам через форму ниже, указав свой ник и почту, на которую зарегистрирован аккаунт, и мы поможем восстановить доступ.</p>
+                </details><details>
+                    <summary>Лаунчер не запускается</summary>
+                    <p>Проверь, что у тебя Windows 10 или новее и установлена Java. Если не помогло, опиши проблему в форме ниже.</p>
+                </details>
+<div class="card social-box"><h3>Не нашёл ответ?</h3><p>Спроси в нашем сообществе.</p><div class="socials" data-socials></div></div></div>
+<form class="card form support-form" id="support-form" novalidate>
+                <h3>Написать в поддержку</h3>
+
+                <label>Тема
+                    <select name="topic">
+                        <option>Проблема с лаунчером</option>
+                        <option>Проблема с аккаунтом</option>
+                        <option>Проблема на сервере</option>
+                        <option>Другое</option>
+                    </select>
+                </label>
+
+                <label>Твоя почта
+                    <input type="email" name="email" autocomplete="email" placeholder="you@example.com">
+                </label>
+
+                <label>Сообщение
+                    <textarea name="message" rows="5" placeholder="Опиши, что случилось"></textarea>
+                </label>
+
+                <p class="form-error" role="alert"></p>
+                <button type="submit" class="register">Отправить</button>
+            </form></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
